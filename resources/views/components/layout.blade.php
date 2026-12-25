@@ -12,6 +12,8 @@
     // In Laravel, $app is automatically shared to all views as the Application container instance.
     // We therefore only consider it "app mode" if explicitly passed as boolean true, or via $fullscreen.
     $isApp = $fullscreen || (is_bool($app) && $app);
+    // logo e icone generati dalla build Docker; la versione evita che resti in cache quello vecchio
+    $logoVersion = @filemtime(public_path('build/icons/logo.svg'));
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -39,7 +41,8 @@
 
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="/build/icons/apple-touch-icon.png?v={{ $logoVersion }}">
+    <link rel="manifest" href="/build/icons/site.webmanifest?v={{ $logoVersion }}">
     <meta name="theme-color" content="#0a0a0a">
 
     @isset($head){{ $head }}@endisset
@@ -51,7 +54,12 @@
     @if (! $isApp)
         <header class="border-b border-neutral-800 bg-neutral-900/60">
             <nav class="mx-auto flex max-w-7xl items-center gap-6 px-4 py-3" aria-label="Principale">
-                <a href="{{ route('home') }}" class="text-lg font-semibold text-neutral-100">{{ config('app.name') }}</a>
+                <a href="{{ route('home') }}" class="flex items-center gap-2 text-lg font-semibold text-neutral-100">
+                    @if ($logoVersion)
+                        <img src="/build/icons/logo.svg?v={{ $logoVersion }}" alt="" width="48" height="48" class="h-12 w-12">
+                    @endif
+                    {{ config('app.name') }}
+                </a>
                 <a href="{{ route('home') }}" class="text-sm text-neutral-400 hover:text-neutral-100 transition-colors">Eventi</a>
                 <a href="{{ route('authors.index') }}" class="text-sm text-neutral-400 hover:text-neutral-100 transition-colors">Autori</a>
             </nav>

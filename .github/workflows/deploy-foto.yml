@@ -35,6 +35,9 @@ jobs:
           platforms: linux/amd64
           push: true
           provenance: false
+          # forza il nuovo download della cornice del logo (stage icon-builder)
+          build-args: |
+            LOGO_CACHEBUST=${{ github.run_id }}
           tags: |
             ${{ env.IMAGE }}:laravel
             ${{ env.IMAGE }}:sha-${{ github.sha }}

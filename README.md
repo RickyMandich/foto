@@ -145,3 +145,7 @@ Note di infrastruttura:
 - Leggere e rispettare le regole in `.agent/rules/*.md` se presenti (oggi non ce ne sono).
 - Flusso per ogni modifica non banale: analisi, piano `implementationPlan-{cosaDaFare}.md` nella radice, esecuzione, rinomina in `implementationPlan-V-{cosaDaFare}.md`. Per modifiche molto piccole il piano non serve.
 - Tenere aggiornati `todo.md` e questo README di pari passo con il codice effettivamente implementato.
+
+## Logo e icone
+
+Il logo del sito è la cornice Hexmire (`https://mandich.dev/main-logo.svg`) con dentro `public/icon.svg`. Lo stage `icon-builder` del `Dockerfile` scarica la cornice, la compone con `docker/icons/compose-logo.py` (riserva: `docker/icons/main-logo.svg`) e genera le icone in `public/build/icons`. Header, apple-touch e manifest usano il logo composto; le favicon della scheda il solo simbolo. Build-arg: `LOGO_URL`, `LOGO_CACHEBUST`. Senza Docker la cartella non esiste e l'header mostra solo il nome.
