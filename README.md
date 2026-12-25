@@ -148,4 +148,4 @@ Note di infrastruttura:
 
 ## Logo e icone
 
-Il logo del sito è la cornice Hexmire (`https://mandich.dev/main-logo.svg`) con dentro `public/icon.svg`. Lo stage `icon-builder` del `Dockerfile` scarica la cornice, la compone con `docker/icons/compose-logo.py` (riserva: `docker/icons/main-logo.svg`) e genera le icone in `public/build/icons`. Header, apple-touch e manifest usano il logo composto; le favicon della scheda il solo simbolo. Build-arg: `LOGO_URL`, `LOGO_CACHEBUST`. Senza Docker la cartella non esiste e l'header mostra solo il nome.
+Il logo del sito è la cornice Hexmire (`https://mandich.dev/main-logo.svg`) con dentro `public/icon.svg`. Lo stage `icon-builder` del `Dockerfile` scarica la cornice, la compone con `docker/icons/compose-logo.py` (riserva: `docker/icons/main-logo.svg`) e genera le icone in `public/build/icons`. Header, apple-touch e manifest usano il logo composto; così come le favicon della scheda. Build-arg: `LOGO_URL`, `LOGO_CACHEBUST`. Senza Docker la cartella non esiste e l'header mostra solo il nome.

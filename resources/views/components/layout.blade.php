@@ -39,8 +39,8 @@
         <meta name="robots" content="noindex, nofollow">
     @endif
 
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="{{ $logoVersion ? '/build/icons/logo.svg?v='.$logoVersion : '/icon.svg' }}" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico?v={{ $logoVersion }}" sizes="any">
     <link rel="apple-touch-icon" href="/build/icons/apple-touch-icon.png?v={{ $logoVersion }}">
     <link rel="manifest" href="/build/icons/site.webmanifest?v={{ $logoVersion }}">
     <meta name="theme-color" content="#0a0a0a">

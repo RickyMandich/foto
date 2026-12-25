@@ -54,3 +54,4 @@ Dipendenze: `01` → nessuna; `02` → nessuna (parallelo a 01); `03` → 01, 02
 
 - [x] Cornice + simbolo composti nella build, icone, logo nell'header (`implementationPlan-V-logoHexmire.md`)
 - [ ] Verificare con una build Docker; dopo il deploy riavviare nginx se non rilegge la nuova configurazione
+- [x] Icona della scheda con il logo completo (cornice Hexmire + simbolo)
