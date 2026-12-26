@@ -3,6 +3,9 @@ name: Deploy foto (build su GitHub, pull sulla VM)
 on:
   push:
     branches: [laravel]
+    # un push che tocca solo file .md non cambia il sito: niente build e deploy
+    paths-ignore:
+      - '**.md'
 
 # un solo deploy alla volta, senza interrompere quello in corso
 concurrency:
@@ -13,13 +16,74 @@ env:
   IMAGE: ghcr.io/rickymandich/foto
 
 jobs:
+  # La suite gira sul runner (l'immagine Docker ha solo le dipendenze di produzione).
+  # Se fallisce, build e deploy non partono: sulla VM resta la versione precedente.
+  test:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      LOG_CHANNEL: 'null'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Notifica di inizio
+        run: |
+          bash .github/notify.sh "🧪 test: iniziati"
+
+      # stesse versioni degli stage del Dockerfile (PHP 8.2, Node 20)
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, bcmath, xml, gd, zip, pdo_sqlite, sqlite3, exif
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: ramsey/composer-install@v3
+
+      - name: Preparazione .env
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      # le viste includono @vite: senza public/build/manifest.json ogni pagina darebbe errore
+      - name: Build asset frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Test
+        run: composer test
+
+      - name: Notifica di esito positivo
+        if: success()
+        run: |
+          bash .github/notify.sh "✅ test: superati"
+
+      - name: Notifica di errore
+        if: failure() || cancelled()
+        run: |
+          bash .github/notify.sh "❌ test: falliti (nessun deploy, online resta la versione precedente)"
+
   build:
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Notifica di inizio
+        run: |
+          bash .github/notify.sh "📦 build dell'immagine: iniziata"
 
       - uses: docker/setup-buildx-action@v3
 
@@ -47,11 +111,26 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      - name: Notifica di esito positivo
+        if: success()
+        run: |
+          bash .github/notify.sh "✅ build dell'immagine: completata"
+
+      - name: Notifica di errore
+        if: failure() || cancelled()
+        run: |
+          bash .github/notify.sh "❌ build dell'immagine: fallita (nessun deploy, online resta la versione precedente)"
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
+      - uses: actions/checkout@v4
+
       - name: Deploy via SSH
         env:
           KEY_B64: ${{ secrets.SSH_PRIVATE_KEY_B64 }}
@@ -64,3 +143,8 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           echo "chiave: $(ssh-keygen -y -f ~/.ssh/deploy_key | cut -c1-60)"
           ssh -T -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new "$SSH_USER@$SSH_HOST"
+
+      - name: Notifica di errore
+        if: failure() || cancelled()
+        run: |
+          bash .github/notify.sh "⚠️ job di deploy fallito su GitHub: controlla il log (se il server non è stato raggiunto non arrivano altri messaggi)"

@@ -55,3 +55,11 @@ Dipendenze: `01` → nessuna; `02` → nessuna (parallelo a 01); `03` → 01, 02
 - [x] Cornice + simbolo composti nella build, icone, logo nell'header (`implementationPlan-V-logoHexmire.md`)
 - [ ] Verificare con una build Docker; dopo il deploy riavviare nginx se non rilegge la nuova configurazione
 - [x] Icona della scheda con il logo completo (cornice Hexmire + simbolo)
+
+- [x] Deploy saltato quando il push tocca solo file `.md`
+- [x] Simbolo del sito: ritratto del fotografo in SVG puro dentro la cornice (`implementationPlan-V-logoRitratto.md`)
+- [ ] Dopo il deploy controllare header e favicon
+
+## Test e notifiche
+- [x] Test prima della build e notifiche Telegram di test e build
+- [ ] Aggiungere i secret `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` e aggiornare `deploy-image.sh` sul server
