@@ -149,3 +149,9 @@ Note di infrastruttura:
 ## Logo e icone
 
 Il logo del sito è la cornice personale (`https://mandich.dev/main-logo.svg`) con dentro `public/icon.svg`, il ritratto del fotografo ridisegnato a tracciati vettoriali (nessuna immagine incorporata) e ritagliato a esagono. Lo stage `icon-builder` del `Dockerfile` scarica la cornice, la compone con `docker/icons/compose-logo.py` (riserva: `docker/icons/main-logo.svg`) e genera le icone in `public/build/icons`. Header, apple-touch e manifest usano il logo composto; così come le favicon della scheda. Build-arg: `LOGO_URL`, `LOGO_CACHEBUST`. Senza Docker la cartella non esiste e l'header mostra solo il nome.
+
+## Test, build e notifiche
+
+- Il workflow di deploy esegue in ordine `test` (`composer test` su PHP 8.2), `build` e `deploy`: se un passo fallisce i successivi non partono.
+- `test` e `build` mandano su Telegram inizio, successo ed errore con `.github/notify.sh`. Servono i secret della repo `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` (senza, i messaggi vengono saltati).
+- Le notifiche del deploy (inizio, riuscito, fallito con vecchia versione online, sito down) le manda `~/scripts/deploy-image.sh` sul server, che legge `~/scripts/telegram.env`.
