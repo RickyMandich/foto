@@ -155,3 +155,13 @@ Il logo del sito è la cornice personale (`https://mandich.dev/main-logo.svg`) c
 - Il workflow di deploy esegue in ordine `test` (`composer test` su PHP 8.2), `build` e `deploy`: se un passo fallisce i successivi non partono.
 - `test` e `build` mandano su Telegram inizio, successo ed errore con `.github/notify.sh`. Servono i secret della repo `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` (senza, i messaggi vengono saltati).
 - Le notifiche del deploy (inizio, riuscito, fallito con vecchia versione online, sito down) le manda `~/scripts/deploy-image.sh` sul server, che legge `~/scripts/telegram.env`.
+
+### Quando il deploy viene saltato
+
+- Push di soli file `.md`: il workflow non parte.
+- Solo `bash/*.sh`, `.github/` o il numero di versione in `.env-overrides` (oltre ai `.md`): girano i test, ma non build e deploy. Lo decide `.github/needs-deploy.sh`, confrontando con l'ultimo deploy riuscito.
+- Di conseguenza una modifica al workflow che cambia la build ha effetto al primo deploy: per farlo subito, Actions → workflow di deploy → «Run workflow».
+
+### Commit e workflow dal terminale
+
+`bash bash/all.sh -m "messaggio"` fa commit e push, poi lancia `bash/watch-run.sh`, che mostra l'avanzamento del workflow e il log di ogni job appena finisce (serve `gh` autenticato). Con `-n` committa solo ciò che è già in staging.

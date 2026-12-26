@@ -63,3 +63,5 @@ Dipendenze: `01` → nessuna; `02` → nessuna (parallelo a 01); `03` → 01, 02
 ## Test e notifiche
 - [x] Test prima della build e notifiche Telegram di test e build
 - [ ] Aggiungere i secret `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` e aggiornare `deploy-image.sh` sul server
+- [x] Modifiche a soli script, workflow o versione: test senza deploy (`.github/needs-deploy.sh`)
+- [x] `bash/all.sh`: commit, push e log del workflow
