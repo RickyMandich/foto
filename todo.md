@@ -57,3 +57,5 @@ Dipendenze: `01` → nessuna; `02` → nessuna (parallelo a 01); `03` → 01, 02
 - [x] Icona della scheda con il logo completo (cornice Hexmire + simbolo)
 
 - [x] Deploy saltato quando il push tocca solo file `.md`
+- [x] Simbolo del sito: ritratto del fotografo in SVG puro dentro la cornice (`implementationPlan-V-logoRitratto.md`)
+- [ ] Dopo il deploy controllare header e favicon
