@@ -130,7 +130,7 @@ In alternativa con Docker: `docker compose -f docker-compose.dev.yml up -d --bui
 
 ## Deploy (VM Oracle)
 
-Come `unlimiteddb`: push sul branch `laravel` → GitHub Actions costruisce l'immagine `ghcr.io/rickymandich/foto:laravel` → la VM la scarica con `~/scripts/deploy-image.sh foto laravel`, che usa `deploy/pre-deploy.sh` e `deploy/post-deploy.sh`. Sito in `~/sites/foto` su `foto.mandich.dev` (DNS già puntato alla VM). Il `.env` di produzione si crea a mano sul server.
+Come `unlimiteddb`: push sul branch `laravel` → GitHub Actions costruisce l'immagine `ghcr.io/rickymandich/foto:laravel` → la VM la scarica con `~/scripts/deploy-image.sh foto laravel`, che usa `deploy/pre-deploy.sh` e `deploy/post-deploy.sh`. Un push che tocca solo file `.md` non avvia il deploy. Sito in `~/sites/foto` su `foto.mandich.dev` (DNS già puntato alla VM). Il `.env` di produzione si crea a mano sul server.
 
 Note di infrastruttura:
 

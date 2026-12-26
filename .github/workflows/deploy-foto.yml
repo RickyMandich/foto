@@ -3,6 +3,9 @@ name: Deploy foto (build su GitHub, pull sulla VM)
 on:
   push:
     branches: [laravel]
+    # un push che tocca solo file .md non cambia il sito: niente build e deploy
+    paths-ignore:
+      - '**.md'
 
 # un solo deploy alla volta, senza interrompere quello in corso
 concurrency:
